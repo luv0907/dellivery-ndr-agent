@@ -78,7 +78,7 @@ describe("orchestrator", () => {
     expect(r.messages).toHaveLength(0);
     await s.opsSend(id, "Hi, Priya here.");
     await s.release(id);
-    const m = await s.metrics();
+    const m = (await s.metrics()) as unknown as Record<string, number>;
     expect(Number(m.contacted)).toBeGreaterThanOrEqual(4);
     expect(Number(m.rescued)).toBeGreaterThanOrEqual(1);
     const list = await s.listConversations({ phase: "opted_out" });

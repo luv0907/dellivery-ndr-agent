@@ -44,4 +44,3 @@ next-env.d.ts
 eval-results/
 .env*.local
 !.env.example
-.claude/
