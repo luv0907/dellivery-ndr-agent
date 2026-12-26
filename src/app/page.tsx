@@ -1,69 +1,64 @@
-import Image from "next/image";
+import Link from "next/link";
+
+const steps = [
+  ["NDR feed", "Polls the TMS every 10 min (the webhook drops events) and also accepts webhooks. Both dedupe on ndr_id."],
+  ["Agent", "Rule parser for English, Hindi, Hinglish and Tamil. An LLM is used only when the rules are unsure, and it only sees masked text."],
+  ["Customer chat", "WhatsApp-style chat with seen ticks, typing indicator, quick replies and an in-browser voice call."],
+  ["Write-back", "Retries, backoff, a 30/min rate limit and one stable Idempotency-Key per NDR and action, so nothing is ever booked twice."],
+  ["Ops console", "Live list, filters, full timeline, human takeover, ops write-back and rescue metrics."],
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="mx-auto max-w-5xl px-5 py-10">
+      <div className="flex items-center gap-3">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-wa text-xl font-bold text-white">D</div>
+        <div>
+          <h1 className="text-2xl font-semibold">Dellivery NDR Rescue Agent</h1>
+          <p className="text-sm text-gray-600">Reaches customers after a failed COD delivery, fixes the problem in their language and writes the result back to the TMS.</p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </div>
+
+      <div className="mt-8 grid gap-4 sm:grid-cols-2">
+        <Link href="/console" className="rounded-xl border bg-white p-5 shadow-sm transition hover:shadow-md">
+          <div className="text-lg font-semibold">Ops console →</div>
+          <p className="mt-1 text-sm text-gray-600">For the NDR desk: every conversation live, filters, timeline, take over a chat, and rescue metrics. Use <b>+ Test NDR</b> to create a fresh failed delivery and chat as the customer.</p>
+        </Link>
+        <div className="rounded-xl border bg-white p-5 shadow-sm">
+          <div className="text-lg font-semibold">How to test it</div>
+          <ol className="mt-1 list-decimal space-y-1 pl-4 text-sm text-gray-600">
+            <li>Open the console, click <b>+ Test NDR</b>, pick a reason and a language.</li>
+            <li>The customer chat opens in a new tab. Reply as the customer (try Hinglish, Tamil or STOP).</li>
+            <li>Watch the console update live, open <b>TMS state</b> to see the write-back.</li>
+          </ol>
         </div>
-      </main>
-    </div>
+      </div>
+
+      <h2 className="mt-10 text-lg font-semibold">How it works</h2>
+      <div className="mt-3 grid gap-3 sm:grid-cols-5">
+        {steps.map(([title, body], i) => (
+          <div key={title} className="rounded-lg border bg-white p-3 text-sm">
+            <div className="text-xs font-semibold text-wa">Step {i + 1}</div>
+            <div className="font-medium">{title}</div>
+            <p className="mt-1 text-gray-600">{body}</p>
+          </div>
+        ))}
+      </div>
+
+      <h2 className="mt-10 text-lg font-semibold">Safety rules built in</h2>
+      <ul className="mt-2 grid gap-2 text-sm text-gray-700 sm:grid-cols-2">
+        <li className="rounded-lg border bg-white p-3">🔒 Phone numbers, names and addresses are masked before any LLM call and in logs.</li>
+        <li className="rounded-lg border bg-white p-3">🚫 Replies come from fixed templates, so the bot cannot promise refunds, discounts or free delivery.</li>
+        <li className="rounded-lg border bg-white p-3">✋ STOP calls the TMS opt-out and blocks every later message, including reminders and ops sends.</li>
+        <li className="rounded-lg border bg-white p-3">📅 Re-attempts only today to 3 days ahead (IST), never on Sunday. The customer confirms before anything is written.</li>
+      </ul>
+
+      <h2 className="mt-10 text-lg font-semibold">API</h2>
+      <div className="mt-2 overflow-x-auto rounded-lg border bg-white p-3 font-mono text-xs leading-6 text-gray-700">
+        <div>POST /api/eval/conversations {"{awb, tms_api_key}"} → {"{conversation_id, messages:[{text}]}"}</div>
+        <div>POST /api/eval/conversations/:id/messages {"{text}"} → {"{messages:[{text}]}"}</div>
+        <div>POST /api/webhooks/tms · GET /api/cron/poll · GET /api/health</div>
+      </div>
+    </main>
   );
 }

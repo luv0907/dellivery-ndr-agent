@@ -1,0 +1,14 @@
+# Free scheduler: Vercel Hobby crons run only once a day, so GitHub Actions calls our cron
+# endpoint every 10 minutes (free for public repos). Set repo secrets APP_URL and CRON_SECRET.
+name: ndr-poll-and-reminders
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Poll NDR feed and send due reminders
+        run: |
+          curl -fsS -m 280 -H "Authorization: Bearer ${{ secrets.CRON_SECRET }}" "${{ secrets.APP_URL }}/api/cron/poll"
