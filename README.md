@@ -2,7 +2,7 @@
 
 An AI-first agent that reaches cash-on-delivery customers after a failed delivery (NDR), fixes the problem on a WhatsApp-style chat **in their language** (English, Hindi, Hinglish, Tamil), and **writes the outcome back to the TMS**, safely and without double-booking couriers.
 
-- **Live app:** `https://<your-deployment>.vercel.app` · Ops console: `/console` · Health: `/api/health`
+- **Live app:** https://dellivery-ndr-agent-chi.vercel.app · Ops console: [/console](https://dellivery-ndr-agent-chi.vercel.app/console) · Health: [/api/health](https://dellivery-ndr-agent-chi.vercel.app/api/health)
 - **Docs:** [Discovery note](docs/discovery.md) · [Walkthrough prep](docs/walkthrough.md)
 
 ```
